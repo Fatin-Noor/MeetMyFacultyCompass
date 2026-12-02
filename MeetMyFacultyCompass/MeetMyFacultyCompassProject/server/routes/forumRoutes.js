@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { handle } from '../controllers/academicController.js'; import { protect } from '../middlewares/authMiddleware.js';
+const router = Router(); router.get('/posts', handle('listForumPosts')); router.get('/posts/:id', handle('getForumPost')); router.post('/posts', protect, handle('createForumPost', 201)); router.post('/posts/:id/comments', protect, handle('commentOnForumPost', 201)); router.delete('/posts/:id', protect, handle('deleteForumPost')); export default router;

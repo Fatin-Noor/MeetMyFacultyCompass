@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('ConnectionRequest', new mongoose.Schema({ student: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, faculty: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, courseName: String, reason: { type: String, required: true }, status: { type: String, enum: ['pending', 'approved', 'rejected', 'recommended'], default: 'pending' }, facultyResponse: { type: String, default: '' } }, { timestamps: true }));

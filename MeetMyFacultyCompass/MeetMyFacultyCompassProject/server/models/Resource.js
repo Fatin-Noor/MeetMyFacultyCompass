@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('Resource', new mongoose.Schema({ title: { type: String, required: true }, description: String, courseName: String, courseCode: String, semester: String, section: String, resourceType: String, resourceUrl: { type: String, required: true }, faculty: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, isRestricted: { type: Boolean, default: false } }, { timestamps: true }));

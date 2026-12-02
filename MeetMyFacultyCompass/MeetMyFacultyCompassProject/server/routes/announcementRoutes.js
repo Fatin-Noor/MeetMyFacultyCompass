@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { handle } from '../controllers/academicController.js'; import { allowRoles, protect } from '../middlewares/authMiddleware.js';
+const router = Router(); router.get('/', handle('listAnnouncements')); router.post('/', protect, allowRoles('admin', 'faculty'), handle('createAnnouncement', 201)); router.delete('/:id', protect, allowRoles('admin', 'faculty'), handle('deleteAnnouncement')); export default router;

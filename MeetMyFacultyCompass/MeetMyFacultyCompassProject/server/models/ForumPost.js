@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const comment = new mongoose.Schema({ user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, content: { type: String, required: true }, createdAt: { type: Date, default: Date.now } }, { _id: false });
+export default mongoose.model('ForumPost', new mongoose.Schema({ title: { type: String, required: true }, description: { type: String, required: true }, category: { type: String, default: 'Discussion' }, anonymous: { type: Boolean, default: false }, pinned: { type: Boolean, default: false }, author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, comments: [comment] }, { timestamps: true }));

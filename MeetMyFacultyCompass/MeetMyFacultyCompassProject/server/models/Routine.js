@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('Routine', new mongoose.Schema({ department: { type: String, required: true }, semester: { type: String, required: true }, section: String, batch: String, courseCode: { type: String, required: true }, courseTitle: { type: String, required: true }, faculty: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, classroom: String, day: String, startTime: String, endTime: String }, { timestamps: true }));

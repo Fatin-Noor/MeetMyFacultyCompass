@@ -1,0 +1,7 @@
+import { useEffect, useMemo, useState, Activity, AlertTriangle, ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, ClipboardList, Compass, FileText, GraduationCap, HelpCircle, LayoutDashboard, LogOut, MessageCircle, Search, Send, ShieldCheck, Sparkles, Star, Users, UserRound, Plus, Clock3, RefreshCw, Menu, X, ExternalLink, CircleUserRound, Settings2, BrainCircuit, BookMarked, MessagesSquare, Network, cx, dateLabel, dateOnly, errorMessage, Button, Field, Input, Select, Textarea, PageTitle, Panel, Notice, Status, StatCard, Empty, Spinner, api, useAuth } from '../components/PageDependencies.js';
+
+export default function FacultyDirectoryPage() {
+  const [faculty, setFaculty] = useState([]); const [error, setError] = useState('');
+  useEffect(() => { api.get('/admin/faculty').then(r => setFaculty(r.data.faculty)).catch(e => setError(errorMessage(e))); }, []);
+  return <><PageTitle eyebrow="ADMINISTRATION" title="Faculty directory" subtitle="Review expertise profiles used by the faculty recommendation engine."/><Notice tone="error">{error}</Notice><div className="faculty-grid">{faculty.map(f=><div className="faculty-card" key={f.id}><div className="avatar avatar-large">{f.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</div><h3>{f.name}</h3><p>{f.department}</p><div className="faculty-tags">{(f.expertise || []).concat(f.supportTopics || []).slice(0,7).map(t=><span key={t}>{t}</span>)}</div><small>Courses: {(f.coursesTaught || []).join(', ') || 'Not listed'}</small></div>)}</div></>;
+}

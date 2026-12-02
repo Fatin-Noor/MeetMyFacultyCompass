@@ -1,0 +1,1 @@
+export { listResources, getResource, createResource, updateResource, deleteResource, requestResourceAccess, myResourceRequests, facultyResourceRequests, updateResourceRequest } from './academicService.js';

@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('ResourceAccessRequest', new mongoose.Schema({ student: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, resource: { type: mongoose.Schema.Types.ObjectId, ref: 'Resource', required: true }, studentId: String, department: String, semester: String, section: String, status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' }, facultyResponse: { type: String, default: '' } }, { timestamps: true }));

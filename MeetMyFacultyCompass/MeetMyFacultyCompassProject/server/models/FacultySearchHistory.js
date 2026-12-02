@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('FacultySearchHistory', new mongoose.Schema({ student:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true}, searchText:{type:String,required:true,maxlength:3000}, course:String, department:String, expertiseFilter:String, researchFilter:String, availabilityOnly:Boolean, detectedTopics:[String], feedback:{type:String,enum:['helpful','not_helpful',''] ,default:''} },{timestamps:true}));

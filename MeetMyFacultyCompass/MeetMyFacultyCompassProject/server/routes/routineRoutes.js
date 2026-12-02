@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { handle } from '../controllers/academicController.js'; import { allowRoles, protect } from '../middlewares/authMiddleware.js';
+const router = Router(); router.get('/', handle('listRoutines')); router.post('/', protect, allowRoles('admin'), handle('createRoutine', 201)); router.patch('/:id', protect, allowRoles('admin'), handle('updateRoutine')); router.delete('/:id', protect, allowRoles('admin'), handle('deleteRoutine')); export default router;

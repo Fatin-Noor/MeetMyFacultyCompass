@@ -1,0 +1,2 @@
+import {Router} from 'express'; import {protect,allowRoles} from '../middlewares/authMiddleware.js'; import {smartCourseHelp} from '../services/smartCourseService.js';
+const router=Router(); router.post('/search',protect,allowRoles('student'),async(req,res,next)=>{try{const data=await smartCourseHelp({body:req.body,user:req.user});res.json({success:true,...data});}catch(e){next(e);}}); export default router;

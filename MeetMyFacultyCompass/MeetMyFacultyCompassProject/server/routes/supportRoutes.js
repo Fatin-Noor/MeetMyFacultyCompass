@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { handle } from '../controllers/academicController.js';
+import { allowRoles, protect } from '../middlewares/authMiddleware.js';
+const router = Router();
+router.post('/requests', protect, allowRoles('student'), handle('createSupportRequest', 201));
+router.get('/requests/my', protect, allowRoles('student'), handle('mySupportRequests'));
+router.get('/requests/faculty', protect, allowRoles('faculty', 'admin'), handle('facultySupportRequests'));
+router.get('/requests/:id', protect, handle('getSupportRequest'));
+router.post('/requests/:id/messages', protect, allowRoles('student', 'faculty'), handle('addSupportMessage', 201));
+router.patch('/requests/:id', protect, allowRoles('faculty', 'admin'), handle('updateSupportRequest'));
+export default router;

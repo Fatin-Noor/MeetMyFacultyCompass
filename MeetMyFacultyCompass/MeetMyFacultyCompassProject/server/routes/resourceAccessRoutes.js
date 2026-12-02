@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { handle } from '../controllers/academicController.js'; import { allowRoles, protect } from '../middlewares/authMiddleware.js';
+const router = Router(); router.post('/', protect, allowRoles('student'), handle('requestResourceAccess', 201)); router.get('/my', protect, allowRoles('student'), handle('myResourceRequests')); router.get('/faculty', protect, allowRoles('faculty'), handle('facultyResourceRequests')); router.patch('/:id', protect, allowRoles('faculty'), handle('updateResourceRequest')); export default router;
